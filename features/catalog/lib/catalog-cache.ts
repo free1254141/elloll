@@ -12,7 +12,7 @@ import {
   type Product,
 } from "./catalog";
 
-export const CATALOG_REVALIDATE_SECONDS = 86400; // 24h fallback; invalidated immediately on admin writes
+export const CATALOG_REVALIDATE_SECONDS = 300; // 5m ISR/Data Cache fallback across storefront & admin deployments
 
 export type ProductSeoFields = {
   seo_title?: string | null;

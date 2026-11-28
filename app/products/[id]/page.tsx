@@ -16,7 +16,7 @@ import {
 import { getSiteUrl } from "@/lib/seo";
 import { hasEnvVars } from "@/lib/utils";
 
-export const revalidate = 86400;
+export const revalidate = 300;
 
 export async function generateStaticParams() {
   if (!hasEnvVars) return [];

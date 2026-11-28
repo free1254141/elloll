@@ -4,9 +4,14 @@ import { StorefrontHeader } from "@/components/storefront-header";
 import { SiteFooter } from "@/components/site-footer";
 import { CollectionDetailView } from "@/features/catalog/components/collection-detail-view";
 import {
+  getFeaturedCategories,
+  searchCatalog,
+} from "@/features/catalog/lib/catalog";
+import {
   getCachedFeaturedCategories,
   getCachedSearchCatalog,
 } from "@/features/catalog/lib/catalog-cache";
+import { createPublicSupabaseClient } from "@/lib/supabase/public";
 import {
   buildBreadcrumbJsonLd,
   buildPageMetadata,
@@ -15,7 +20,39 @@ import {
 } from "@/lib/seo";
 import { hasEnvVars } from "@/lib/utils";
 
-export const revalidate = 86400;
+export const revalidate = 300;
+
+/** Resolves a collection category by slug, falling back to a direct DB read on cache miss so newly added categories never return stale 404s. */
+async function resolveCollectionCategory(decodedSlug: string) {
+  if (!hasEnvVars) {
+    return { categories: [], category: undefined, fromLiveFallback: false };
+  }
+  const cachedCategories = await getCachedFeaturedCategories();
+  const cachedMatch = cachedCategories.find((c) => c.slug === decodedSlug);
+  if (cachedMatch) {
+    return {
+      categories: cachedCategories,
+      category: cachedMatch,
+      fromLiveFallback: false,
+    };
+  }
+
+  const client = createPublicSupabaseClient();
+  if (!client) {
+    return {
+      categories: cachedCategories,
+      category: undefined,
+      fromLiveFallback: false,
+    };
+  }
+  const liveCategories = await getFeaturedCategories(client);
+  const liveMatch = liveCategories.find((c) => c.slug === decodedSlug);
+  return {
+    categories: liveCategories.length > 0 ? liveCategories : cachedCategories,
+    category: liveMatch,
+    fromLiveFallback: Boolean(liveMatch),
+  };
+}
 
 export async function generateStaticParams() {
   if (!hasEnvVars) return [];
@@ -34,8 +71,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const decoded = decodeURIComponent(slug);
-  const categories = hasEnvVars ? await getCachedFeaturedCategories() : [];
-  const category = categories.find((c) => c.slug === decoded);
+  const { category } = await resolveCollectionCategory(decoded);
 
   if (!category) {
     return buildPageMetadata({
@@ -62,15 +98,18 @@ export default async function CollectionDetailPage({
 }) {
   const { slug } = await params;
   const decoded = decodeURIComponent(slug);
-  const categories = hasEnvVars ? await getCachedFeaturedCategories() : [];
-  const category = categories.find((c) => c.slug === decoded);
+  const { categories, category, fromLiveFallback } =
+    await resolveCollectionCategory(decoded);
 
   if (!category) {
     notFound();
   }
 
+  const client = fromLiveFallback ? createPublicSupabaseClient() : null;
   const [{ products }, seo] = await Promise.all([
-    getCachedSearchCatalog({ categoryId: category.id, pageSize: 48 }),
+    client
+      ? searchCatalog(client, { categoryId: category.id, pageSize: 48 })
+      : getCachedSearchCatalog({ categoryId: category.id, pageSize: 48 }),
     Promise.resolve(getCollectionSeo(category)),
   ]);
 
