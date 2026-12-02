@@ -970,7 +970,7 @@ export function StorefrontAiShell() {
           onClick={() => setOpen(true)}
           aria-label={config.bot_name}
           dir="ltr"
-          className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-full border border-amber-500/40 bg-card/95 px-3.5 py-2 shadow-xl backdrop-blur transition-transform hover:scale-105 hover:border-amber-500"
+          className="fixed bottom-20 right-4 z-40 inline-flex items-center gap-2 rounded-full border border-amber-500/40 bg-card/95 px-3.5 py-2 shadow-xl backdrop-blur transition-transform hover:scale-105 hover:border-amber-500 md:bottom-5 md:right-5"
         >
           <BrandLogo size="sm" priority />
         </button>
@@ -981,7 +981,7 @@ export function StorefrontAiShell() {
           className={
             expanded
               ? "fixed inset-0 z-50 flex h-dvh w-screen flex-col overflow-hidden bg-background"
-              : "fixed bottom-4 right-4 z-50 flex h-[560px] max-h-[85vh] w-[calc(100vw-2rem)] max-w-md flex-col overflow-hidden rounded-2xl border border-border bg-background shadow-2xl transition-all duration-200"
+              : "fixed inset-x-3 bottom-20 z-50 flex h-[calc(100dvh-6rem)] max-h-[560px] flex-col overflow-hidden rounded-2xl border border-border bg-background shadow-2xl transition-all duration-200 md:inset-x-auto md:bottom-4 md:right-4 md:h-[560px] md:max-h-[85vh] md:w-[calc(100vw-2rem)] md:max-w-md"
           }
         >
           <div className="flex items-center justify-between border-b border-border bg-card px-4 py-3">

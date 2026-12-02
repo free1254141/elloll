@@ -36,7 +36,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
         }`}
       >
         <div
-          className={`mx-auto w-full px-4 py-8 sm:px-6 lg:px-8 ${
+          className={`mx-auto w-full px-4 pt-6 pb-24 sm:px-6 md:py-8 lg:px-8 ${
             collapsed ? "" : "max-w-6xl"
           }`}
         >

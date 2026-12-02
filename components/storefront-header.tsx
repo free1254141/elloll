@@ -1,4 +1,3 @@
-import { StorefrontDrawer } from "@/components/storefront-drawer";
 import { CatalogRefresh } from "@/features/catalog/components/catalog-refresh";
 import { CartBadge } from "@/features/cart/components/cart-badge";
 import { StorefrontNav } from "@/components/storefront-nav";
@@ -16,20 +15,15 @@ export function StorefrontHeader() {
       <CatalogRefresh />
       <div className="mx-auto flex h-14 w-full max-w-5xl items-center justify-between gap-2 px-3 sm:h-16 sm:gap-3 sm:px-5">
         <div className="flex min-w-0 items-center gap-1.5 sm:gap-3">
-          <div className="md:hidden">
-            <StorefrontDrawer />
-          </div>
           <StorefrontNav />
         </div>
 
         <div className="flex shrink-0 items-center gap-1 sm:gap-1.5">
           <ModeSwitcher />
-          <div className="hidden items-center gap-1 sm:flex">
-            <LanguageSwitcher />
-            <ThemeSwitcher />
-          </div>
+          <LanguageSwitcher className="h-8 px-2 sm:h-9 sm:px-2.5" />
+          <ThemeSwitcher />
           <AccountButton />
-          <CartBadge />
+          <CartBadge className="hidden md:inline-flex" />
         </div>
       </div>
     </header>

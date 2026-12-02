@@ -7,11 +7,11 @@ import {
   Bot,
   ChevronLeft,
   ChevronRight,
+  Ellipsis,
   FolderTree,
   Headset,
   LayoutDashboard,
   LogOut,
-  Menu,
   Package,
   ShoppingCart,
   Truck,
@@ -137,12 +137,17 @@ function SidebarLogout({ collapsed }: { collapsed: boolean }) {
 }
 
 export function AdminNav() {
+  const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
   const [mouseY, setMouseY] = useState<number | null>(null);
   const [unreadSupport, setUnreadSupport] = useState(0);
   const { t, locale, dir } = useLanguage();
   const isAr = locale === "ar";
+
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [pathname]);
 
   const fetchUnreadSupport = useCallback(async () => {
     const supabase = createClient();
@@ -216,62 +221,170 @@ export function AdminNav() {
       {/* Mobile top bar */}
       <header
         dir="ltr"
-        className="sticky top-0 z-40 flex h-16 items-center gap-2 border-b border-border bg-background px-4 md:hidden"
+        className="sticky top-0 z-40 flex h-14 items-center justify-between gap-2 border-b border-border bg-background/95 px-4 backdrop-blur md:hidden"
       >
-        <button
-          type="button"
-          onClick={() => setMobileOpen(true)}
-          aria-label={t("openMenu")}
-          className="inline-flex h-9 w-9 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-        >
-          <Menu className="h-5 w-5" />
-        </button>
         <Link href="/admin" aria-label="elloll Admin" className="flex items-center">
           <BrandLogo size="sm" adminBadge priority />
         </Link>
-        <div className="ml-auto flex items-center gap-1">
+        <div className="flex items-center gap-1">
           <LanguageSwitcher />
           <ThemeSwitcher />
         </div>
       </header>
 
-      {/* Mobile drawer */}
+      {/* Mobile bottom navbar */}
+      <nav
+        dir={dir}
+        aria-label={isAr ? "شريط تنقل الإدارة السفلي" : "Admin mobile bottom navigation"}
+        className="fixed inset-x-0 bottom-0 z-40 border-t border-border/80 bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-lg md:hidden"
+      >
+        <div className="mx-auto grid h-16 max-w-md grid-cols-5 items-center">
+          {[
+            { href: "/admin", labelKey: "adminDashboard" as TranslationKey, icon: LayoutDashboard },
+            { href: "/admin/products", labelKey: "adminProducts" as TranslationKey, icon: Package },
+            { href: "/admin/orders", labelKey: "adminOrders" as TranslationKey, icon: ShoppingCart },
+            {
+              href: "/admin/support",
+              labelKey: "adminSupport" as TranslationKey,
+              icon: Headset,
+              badgeCount: unreadSupport,
+            },
+          ].map((item) => {
+            const active =
+              !mobileOpen &&
+              (item.href === "/admin"
+                ? pathname === "/admin"
+                : pathname.startsWith(item.href));
+            const Icon = item.icon;
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setMobileOpen(false)}
+                className={`relative flex h-full flex-col items-center justify-center gap-0.5 text-[11px] transition-colors ${
+                  active
+                    ? "font-bold text-amber-500"
+                    : "font-medium text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                {active && (
+                  <span className="absolute top-0 h-0.5 w-8 rounded-full bg-amber-500" />
+                )}
+                <span
+                  className={`relative flex h-7 w-11 items-center justify-center rounded-full transition-colors ${
+                    active ? "bg-amber-500/12" : ""
+                  }`}
+                >
+                  <Icon className="h-5 w-5" />
+                  {item.badgeCount && item.badgeCount > 0 ? (
+                    <span className="absolute -top-0.5 end-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-amber-500 px-1 text-[10px] font-bold leading-none text-black">
+                      {item.badgeCount > 99 ? "99+" : item.badgeCount}
+                    </span>
+                  ) : null}
+                </span>
+                <span className="max-w-full truncate px-1">{t(item.labelKey)}</span>
+              </Link>
+            );
+          })}
+
+          {(() => {
+            const moreRoutes = [
+              "/admin/categories",
+              "/admin/shipping",
+              "/admin/customers",
+              "/admin/ai-bot",
+            ];
+            const isMoreActive =
+              mobileOpen || moreRoutes.some((r) => pathname.startsWith(r));
+            return (
+              <button
+                type="button"
+                onClick={() => setMobileOpen((v) => !v)}
+                aria-expanded={mobileOpen}
+                aria-haspopup="dialog"
+                className={`relative flex h-full flex-col items-center justify-center gap-0.5 text-[11px] transition-colors ${
+                  isMoreActive
+                    ? "font-bold text-amber-500"
+                    : "font-medium text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                {isMoreActive && (
+                  <span className="absolute top-0 h-0.5 w-8 rounded-full bg-amber-500" />
+                )}
+                <span
+                  className={`flex h-7 w-11 items-center justify-center rounded-full transition-colors ${
+                    isMoreActive ? "bg-amber-500/12" : ""
+                  }`}
+                >
+                  <Ellipsis className="h-5 w-5" />
+                </span>
+                <span className="truncate">{isAr ? "المزيد" : "More"}</span>
+              </button>
+            );
+          })()}
+        </div>
+      </nav>
+
+      {/* Mobile bottom sheet for remaining admin sections */}
       {mobileOpen ? (
-        <div className="fixed inset-0 z-50 md:hidden">
+        <div className="md:hidden" dir={dir}>
           <button
             type="button"
             aria-label={t("closeMenu")}
-            className="absolute inset-0 h-full w-full bg-black/60 backdrop-blur-sm"
+            className="fixed inset-0 bottom-16 z-40 bg-black/60 backdrop-blur-xs"
             onClick={() => setMobileOpen(false)}
           />
-          <div className="absolute inset-y-0 start-0 flex w-72 flex-col border-e border-border bg-background shadow-2xl">
-            <div dir="ltr" className="flex h-16 items-center justify-between border-b border-border px-4">
-              <BrandLogo size="sm" adminBadge />
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={isAr ? "أقسام الإدارة الأخرى" : "More Admin Sections"}
+            className="fixed inset-x-0 bottom-16 z-50 mx-auto max-h-[72dvh] overflow-y-auto rounded-t-3xl border-t border-border bg-background p-4 pb-6 shadow-2xl"
+          >
+            <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-muted-foreground/30" />
+            <div className="mb-3 flex items-center justify-between">
+              <span className="text-sm font-bold">
+                {isAr ? "أقسام الإدارة" : "Admin Sections"}
+              </span>
               <button
                 type="button"
                 onClick={() => setMobileOpen(false)}
                 aria-label={t("closeMenu")}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
               >
-                <X className="h-5 w-5" />
+                <X className="h-4 w-4" />
               </button>
             </div>
-            <nav className="flex-1 space-y-1 overflow-y-auto p-3">
-              {navItems.map((item) => (
-                <NavLink
-                  key={item.href}
-                  href={item.href}
-                  label={t(item.labelKey)}
-                  icon={item.icon}
-                  collapsed={false}
-                  badgeCount={
-                    item.href === "/admin/support" ? unreadSupport : undefined
-                  }
-                  onNavigate={() => setMobileOpen(false)}
-                />
-              ))}
+            <nav className="grid grid-cols-2 gap-2">
+              {navItems
+                .filter((item) =>
+                  [
+                    "/admin/categories",
+                    "/admin/shipping",
+                    "/admin/customers",
+                    "/admin/ai-bot",
+                  ].includes(item.href),
+                )
+                .map((item) => {
+                  const active = pathname.startsWith(item.href);
+                  const Icon = item.icon;
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      onClick={() => setMobileOpen(false)}
+                      className={`flex items-center gap-2.5 rounded-2xl border p-3 text-xs font-semibold transition-colors ${
+                        active
+                          ? "border-amber-500/50 bg-amber-500/10 text-amber-500"
+                          : "border-border bg-card text-foreground hover:border-amber-500/40"
+                      }`}
+                    >
+                      <Icon className="h-4 w-4 shrink-0" />
+                      <span className="truncate">{t(item.labelKey)}</span>
+                    </Link>
+                  );
+                })}
             </nav>
-            <div className="border-t border-border p-3">
+            <div className="mt-4 border-t border-border pt-3">
               <LogoutButton />
             </div>
           </div>

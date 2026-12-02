@@ -3,6 +3,7 @@ import { Cairo, Geist, Space_Grotesk } from "next/font/google";
 import { RouteAwareThemeProvider } from "@/components/route-aware-theme-provider";
 import { LanguageProvider } from "@/lib/i18n";
 import { StorefrontAiShell } from "@/features/ai/components/storefront-ai-shell";
+import { StorefrontBottomNav } from "@/components/storefront-bottom-nav";
 import { PwaInstallPrompt } from "@/components/pwa-install-prompt";
 import { CustomerAuthProvider } from "@/features/auth/components/customer-auth-provider";
 import { CustomerAuthModal } from "@/features/auth/components/customer-auth-modal";
@@ -154,6 +155,7 @@ export default function RootLayout({
             <RouteAwareThemeProvider>
               {children}
               <CustomerAuthModal />
+              <StorefrontBottomNav />
               <StorefrontAiShell />
               <PwaInstallPrompt />
             </RouteAwareThemeProvider>
