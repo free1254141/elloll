@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Copy, MessageCircle, Share2 } from "lucide-react";
+import { Check, Copy, Share2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { getStorefrontOfferUrl } from "@/features/offers/lib/offers";
 import { useLanguage } from "@/lib/i18n";
@@ -53,8 +53,6 @@ export function ShareOfferButton({
     }
     await handleCopy(e);
   }
-
-  const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(`${shareText} ${shareUrl}`)}`;
 
   if (variant === "compact") {
     return (
@@ -132,16 +130,6 @@ export function ShareOfferButton({
         <Share2 className="h-4 w-4" />
         <span>{isAr ? "مشاركة العرض" : "Share offer"}</span>
       </Button>
-
-      <a
-        href={whatsappUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="inline-flex h-8 items-center gap-1.5 rounded-md border border-emerald-500/40 bg-emerald-500/10 px-3 text-xs font-semibold text-emerald-500 transition-colors hover:bg-emerald-500/20"
-      >
-        <MessageCircle className="h-3.5 w-3.5" />
-        <span>{isAr ? "واتساب" : "WhatsApp"}</span>
-      </a>
     </div>
   );
 }
