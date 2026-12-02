@@ -113,6 +113,24 @@ export const COLLECTION_SEO_MAP: Record<string, CollectionSeoEntry> = {
       "elloll",
     ],
   },
+  "underwear-boxers": {
+    nameEn: "Underwear & Boxers",
+    title: "ملابس داخلية وبوكسرات قطن رجالي في مصر | elloll",
+    description:
+      "تسوق بوكسرات رجالي قطن مصري ناعم وملابس داخلية مريحة باستك مرن وألوان متنوعة في مصر مع الدفع عند الاستلام وشحن سريع لجميع المحافظات من elloll.",
+    intro:
+      "بوكسرات وملابس داخلية رجالية من القطن الناعم عالي التهوية مع ليكرا مرنة واستك مريح لثبات مثالي وراحة تدوم طوال اليوم.",
+    introEn:
+      "Breathable soft cotton boxer briefs with flexible waistbands engineered for all-day comfort and durability.",
+    keywords: [
+      "بوكسر رجالي قطن مصر",
+      "ملابس داخلية رجالي",
+      "بوكسر قطن ليكرا",
+      "بوكسرات سادة",
+      "شورت داخلي قطن",
+      "elloll",
+    ],
+  },
 };
 
 export function getCollectionSeo(category: {

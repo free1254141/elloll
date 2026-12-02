@@ -87,6 +87,12 @@ export function SiteFooter() {
               >
                 {isAr ? "أطقم رياضية" : "Tracksuits"}
               </Link>
+              <Link
+                href="/collections/underwear-boxers"
+                className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+              >
+                {isAr ? "ملابس داخلية وبوكسرات" : "Underwear & Boxers"}
+              </Link>
             </nav>
           </div>
 
