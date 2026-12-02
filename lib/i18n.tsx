@@ -11,6 +11,7 @@ const translations = {
     // Nav & Common
     home: "الرئيسية",
     collections: "الأقسام",
+    offers: "العروض",
     products: "المنتجات",
     trackOrder: "تتبع الطلب",
     support: "دعم العملاء",
@@ -95,6 +96,7 @@ const translations = {
     adminBadge: "الإدارة",
     adminDashboard: "لوحة التحكم",
     adminCategories: "الأقسام",
+    adminOffers: "العروض",
     adminProducts: "المنتجات",
     adminOrders: "الطلبات",
     adminShipping: "أسعار الشحن",
@@ -175,6 +177,7 @@ const translations = {
   en: {
     home: "Home",
     collections: "Collections",
+    offers: "Offers",
     products: "Products",
     trackOrder: "Track Order",
     support: "Support",
@@ -299,6 +302,7 @@ const translations = {
     adminBadge: "Admin",
     adminDashboard: "Dashboard",
     adminCategories: "Categories",
+    adminOffers: "Offers",
     adminProducts: "Products",
     adminOrders: "Orders",
     adminShipping: "Shipping Rates",

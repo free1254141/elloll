@@ -15,6 +15,7 @@ import {
   ShoppingBag,
   ShoppingCart,
   Smartphone,
+  Tag,
   User,
   X,
 } from "lucide-react";
@@ -26,6 +27,7 @@ import { cartCount, useCartStore } from "@/features/cart/lib/cart";
 import { useLanguage } from "@/lib/i18n";
 
 const GUIDE_ROUTES = [
+  "/offers",
   "/track",
   "/support",
   "/login",
@@ -235,6 +237,24 @@ export function StorefrontBottomNav() {
               </div>
 
               <div className="grid grid-cols-2 gap-2.5">
+                <Link
+                  href="/offers"
+                  onClick={() => setMoreOpen(false)}
+                  className="col-span-2 flex items-center justify-between gap-2.5 rounded-2xl border border-amber-500/35 bg-amber-500/10 p-3 text-xs font-bold text-amber-500 transition-colors hover:bg-amber-500/15"
+                >
+                  <span className="flex items-center gap-2.5">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-amber-500/20 text-amber-500">
+                      <Tag className="h-4 w-4" />
+                    </span>
+                    <span>
+                      {isAr ? "العروض والتخفيضات" : "Offers & Deals"}
+                    </span>
+                  </span>
+                  <span className="rounded-full bg-amber-500 px-2 py-0.5 text-[10px] font-bold text-black">
+                    {isAr ? "جديد" : "NEW"}
+                  </span>
+                </Link>
+
                 <Link
                   href="/track"
                   onClick={() => setMoreOpen(false)}

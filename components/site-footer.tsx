@@ -109,6 +109,12 @@ export function SiteFooter() {
                 {t("allProducts")}
               </Link>
               <Link
+                href="/offers"
+                className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+              >
+                {t("offers")}
+              </Link>
+              <Link
                 href="/size-guide"
                 className="text-sm text-muted-foreground transition-colors hover:text-foreground"
               >

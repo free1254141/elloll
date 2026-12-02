@@ -180,6 +180,7 @@ export function revalidateCatalogCache(productId?: string) {
   revalidateTag("catalog", { expire: 0 });
   revalidateTag("products", { expire: 0 });
   revalidateTag("categories", { expire: 0 });
+  revalidateTag("offers", { expire: 0 });
   if (productId) {
     revalidateTag(`product-${productId}`, { expire: 0 });
     revalidatePath(`/products/${productId}`);
@@ -188,5 +189,7 @@ export function revalidateCatalogCache(productId?: string) {
   revalidatePath("/products");
   revalidatePath("/collections");
   revalidatePath("/collections/[slug]", "page");
+  revalidatePath("/offers");
+  revalidatePath("/offers/[slug]", "page");
   revalidatePath("/sitemap.xml");
 }

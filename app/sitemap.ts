@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getCachedSitemapData } from "@/features/catalog/lib/catalog-cache";
+import { getCachedActiveOffers } from "@/features/offers/lib/offers";
 import { getSiteUrl } from "@/lib/seo";
 import { hasEnvVars } from "@/lib/utils";
 
@@ -26,6 +27,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${baseUrl}/collections`,
       lastModified: now,
       changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/offers`,
+      lastModified: now,
+      changeFrequency: "daily",
       priority: 0.9,
     },
     {
@@ -83,12 +90,22 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }
 
   try {
-    const { products, categories } = await getCachedSitemapData();
+    const [{ products, categories }, offers] = await Promise.all([
+      getCachedSitemapData(),
+      getCachedActiveOffers(),
+    ]);
 
     const collectionRoutes: MetadataRoute.Sitemap = categories.map((c) => ({
       url: `${baseUrl}/collections/${encodeURIComponent(c.slug)}`,
       lastModified: new Date(c.created_at || Date.now()),
       changeFrequency: "weekly",
+      priority: 0.9,
+    }));
+
+    const offerRoutes: MetadataRoute.Sitemap = offers.map((o) => ({
+      url: `${baseUrl}/offers/${encodeURIComponent(o.slug)}`,
+      lastModified: new Date(o.updated_at || o.created_at || Date.now()),
+      changeFrequency: "daily",
       priority: 0.9,
     }));
 
@@ -99,7 +116,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.85,
     }));
 
-    return [...staticRoutes, ...collectionRoutes, ...productRoutes];
+    return [...staticRoutes, ...collectionRoutes, ...offerRoutes, ...productRoutes];
   } catch {
     return staticRoutes;
   }

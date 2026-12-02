@@ -14,6 +14,7 @@ import {
   LogOut,
   Package,
   ShoppingCart,
+  Tag,
   Truck,
   Users,
   X,
@@ -34,6 +35,7 @@ const navItems: {
 }[] = [
   { href: "/admin", labelKey: "adminDashboard", icon: LayoutDashboard },
   { href: "/admin/categories", labelKey: "adminCategories", icon: FolderTree },
+  { href: "/admin/offers", labelKey: "adminOffers", icon: Tag },
   { href: "/admin/products", labelKey: "adminProducts", icon: Package },
   { href: "/admin/orders", labelKey: "adminOrders", icon: ShoppingCart },
   { href: "/admin/shipping", labelKey: "adminShipping", icon: Truck },
@@ -290,6 +292,7 @@ export function AdminNav() {
           {(() => {
             const moreRoutes = [
               "/admin/categories",
+              "/admin/offers",
               "/admin/shipping",
               "/admin/customers",
               "/admin/ai-bot",
@@ -359,6 +362,7 @@ export function AdminNav() {
                 .filter((item) =>
                   [
                     "/admin/categories",
+                    "/admin/offers",
                     "/admin/shipping",
                     "/admin/customers",
                     "/admin/ai-bot",
