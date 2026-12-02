@@ -9,6 +9,7 @@ import {
 } from "@/features/catalog/components/featured-catalog";
 import { HomeSeoContent } from "@/features/catalog/components/home-seo-content";
 import { getProductImages } from "@/features/catalog/lib/catalog";
+import { HomeOffers } from "@/features/offers/components/home-offers";
 import {
   getCachedFeaturedCategories,
   getCachedFeaturedProducts,
@@ -82,6 +83,9 @@ export default function Home() {
       <StorefrontHeader />
       <main className="flex-1">
         <Hero />
+        <Suspense fallback={null}>
+          <HomeOffers />
+        </Suspense>
         <Suspense fallback={<FeaturedCatalogSkeleton />}>
           <FeaturedCatalog />
         </Suspense>

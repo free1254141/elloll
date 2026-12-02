@@ -17,10 +17,17 @@ const priceFormatter = new Intl.NumberFormat("en-EG", {
 export function ProductCard({
   product,
   categories,
+  discountPercent,
 }: {
   product: Product;
   categories?: Category[];
+  discountPercent?: number | null;
 }) {
+  const hasDiscount =
+    discountPercent != null && discountPercent > 0 && discountPercent < 100;
+  const discountedPrice = hasDiscount
+    ? Math.round((product.price * (100 - (discountPercent ?? 0))) / 100)
+    : product.price;
   const addItem = useCartStore((state) => state.addItem);
   const { t, locale } = useLanguage();
   const [justAdded, setJustAdded] = useState(false);
@@ -78,6 +85,11 @@ export function ProductCard({
             {images.length}
           </span>
         )}
+        {hasDiscount && (
+          <span className="absolute start-2 top-2 rounded-full bg-emerald-600 px-2 py-0.5 text-[10px] font-bold text-white shadow-sm">
+            -{discountPercent}%
+          </span>
+        )}
       </div>
 
       <div className="flex flex-1 flex-col gap-1 p-3">
@@ -89,9 +101,20 @@ export function ProductCard({
         <h3 className="line-clamp-2 text-sm font-medium leading-snug">
           {product.name}
         </h3>
-        <p className="mt-auto pt-1 font-display text-base font-bold tabular-nums">
-          {priceFormatter.format(product.price)}
-        </p>
+        {hasDiscount ? (
+          <div className="mt-auto flex flex-wrap items-baseline gap-x-2 pt-1">
+            <span className="font-display text-base font-bold tabular-nums text-emerald-600">
+              {priceFormatter.format(discountedPrice)}
+            </span>
+            <span className="text-xs text-muted-foreground line-through tabular-nums">
+              {priceFormatter.format(product.price)}
+            </span>
+          </div>
+        ) : (
+          <p className="mt-auto pt-1 font-display text-base font-bold tabular-nums">
+            {priceFormatter.format(product.price)}
+          </p>
+        )}
         <div className="mt-2 flex flex-col gap-2 sm:flex-row">
           <button
             type="button"

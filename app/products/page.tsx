@@ -8,6 +8,7 @@ import {
 } from "@/features/catalog/components/catalog-grid";
 import type { ProductsSearchParams } from "@/features/catalog/lib/catalog";
 import { getCachedFeaturedCategories } from "@/features/catalog/lib/catalog-cache";
+import { ActiveOffersStrip } from "@/features/offers/components/offers-strip";
 import { getSiteUrl } from "@/lib/seo";
 
 export async function generateMetadata({
@@ -75,6 +76,9 @@ export default async function ProductsPage({
     <div className="flex min-h-screen flex-col">
       <StorefrontHeader />
       <main className="flex-1">
+        <Suspense fallback={null}>
+          <ActiveOffersStrip />
+        </Suspense>
         <Suspense fallback={<CatalogGridSkeleton />}>
           <CatalogGrid searchParams={searchParams} />
         </Suspense>

@@ -108,6 +108,7 @@ export function OfferDetailView({
               key={product.id}
               product={product}
               categories={categories}
+              discountPercent={offer.discount_percent}
             />
           ))}
         </div>
